@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0B0C0E"/>
+  <!-- Outer Split-Flap Frame -->
+  <rect x="64" y="88" width="384" height="336" rx="44" fill="#181A1F" stroke="#2A2E37" stroke-width="6"/>
+  <!-- Top Flap Half -->
+  <path d="M64 132C64 107.699 83.6995 88 108 88H404C428.301 88 448 107.699 448 132V251H64V132Z" fill="#20232A"/>
+  <!-- Zero Numerals (Crisp Architectural Split-Flap Glyphs) -->
+  <!-- Left 0 -->
+  <rect x="116" y="144" width="112" height="224" rx="56" stroke="#F4F4F2" stroke-width="32"/>
+  <!-- Right 0 -->
+  <rect x="284" y="144" width="112" height="224" rx="56" stroke="#F4F4F2" stroke-width="32"/>
+  <!-- Mechanical Center Hinge Split -->
+  <rect x="56" y="250" width="400" height="12" fill="#0B0C0E"/>
+  <!-- Hinge Pins -->
+  <rect x="64" y="242" width="14" height="28" rx="4" fill="#4B5160"/>
+  <rect x="434" y="242" width="14" height="28" rx="4" fill="#4B5160"/>
+  <!-- International Orange Precision Accent Dot/Bar -->
+  <rect x="228" y="450" width="56" height="10" rx="5" fill="#E05A2B"/>
+</svg>

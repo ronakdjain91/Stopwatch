@@ -1,0 +1,6 @@
+{
+  "name": "Cadence — Flip Clock Timer",
+  "description": "A full-screen, offline-ready flip-clock countdown timer PWA with realistic split-flap animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
