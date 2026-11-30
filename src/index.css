@@ -5,6 +5,7 @@
   :root {
     --font-display: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-kids: 'Fredoka', ui-rounded, 'Nunito', sans-serif;
   }
 
   html,
@@ -21,6 +22,15 @@
 
 .font-display-clock {
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-kids {
+  font-family: var(--font-kids);
+}
+
+.font-kids-clock {
+  font-family: var(--font-kids);
   font-variant-numeric: tabular-nums;
 }
 
@@ -169,6 +179,35 @@
   height: var(--digit-h);
   width: calc(var(--digit-h) * 0.65);
   font-size: calc(var(--digit-h) * 0.8);
+}
+
+/* Kids theme flip-digit sizing inside the lavender bezel & white unit cards */
+.kids-digit-size {
+  --digit-h: clamp(3.2rem, min(20cqw, 28cqh), 12.2rem);
+  height: var(--digit-h);
+  width: calc(var(--digit-h) * 0.68);
+  font-size: calc(var(--digit-h) * 0.78);
+}
+
+.kids-digit-size-focus {
+  --digit-h: clamp(3.6rem, min(22cqw, 38cqh), 14.2rem);
+  height: var(--digit-h);
+  width: calc(var(--digit-h) * 0.68);
+  font-size: calc(var(--digit-h) * 0.78);
+}
+
+.kids-digit-size-compact {
+  --digit-h: clamp(2.35rem, min(13.2cqw, 26cqh), 9.2rem);
+  height: var(--digit-h);
+  width: calc(var(--digit-h) * 0.68);
+  font-size: calc(var(--digit-h) * 0.78);
+}
+
+.kids-digit-size-compact-focus {
+  --digit-h: clamp(2.65rem, min(14.5cqw, 34cqh), 10.8rem);
+  height: var(--digit-h);
+  width: calc(var(--digit-h) * 0.68);
+  font-size: calc(var(--digit-h) * 0.78);
 }
 
 /* Hide scrollbars on horizontal preset strip on small screens while keeping scrollability */
