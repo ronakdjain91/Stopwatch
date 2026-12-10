@@ -36,6 +36,7 @@ import {
   unlockAudioContext,
 } from './utils/sound';
 
+const QUICK_START_MINUTES = [2, 20] as const;
 const PRESET_MINUTES = [1, 5, 10, 15, 20, 25, 30, 60] as const;
 
 type ThemeMode = 'dark' | 'light';
@@ -416,6 +417,16 @@ export default function App() {
     requestWakeLock();
     setDuration(durationSeconds, true);
   }, [durationSeconds, setDuration, requestWakeLock]);
+
+  const handleQuickStart = useCallback(
+    (minutes: number) => {
+      stopCompletionAlarm();
+      unlockAudioContext();
+      requestWakeLock();
+      setDuration(minutes * 60, true);
+    },
+    [requestWakeLock, setDuration]
+  );
 
   // Keyboard shortcuts for desktop efficiency
   useEffect(() => {
@@ -980,16 +991,49 @@ export default function App() {
             </div>
           )}
 
-          {/* Quick Presets Strip (1, 5, 10, 15, 20, 25, 30, 60 min) */}
+          {/* Quick Start (2m, 20m) & Quick Presets Strip */}
           <div
             className={`${
               isCompactLandscape
                 ? 'min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5'
-                : 'w-full max-w-2xl flex items-center sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 px-1'
+                : 'w-full max-w-3xl flex items-center sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 px-1'
             }`}
             role="group"
-            aria-label="Quick duration presets"
+            aria-label="Quick start and duration presets"
           >
+            {QUICK_START_MINUTES.map((mins) => {
+              const isQuickRunning =
+                status === 'running' && durationSeconds === mins * 60;
+              return (
+                <button
+                  key={`quick-${mins}`}
+                  type="button"
+                  onClick={() => handleQuickStart(mins)}
+                  aria-label={`Quick start ${mins} minute timer`}
+                  title={`Quick start ${mins} min`}
+                  className={`min-h-[44px] ${
+                    isCompactLandscape ? 'px-3 text-xs' : 'px-3.5 sm:px-4 text-xs sm:text-sm'
+                  } font-semibold tabular-nums flex items-center justify-center gap-1.5 active:scale-[0.97] transition whitespace-nowrap shrink-0 ${
+                    isKids
+                      ? 'rounded-full font-kids bg-gradient-to-b from-[#FF85BE] to-[#E24E97] text-white border-2 border-white shadow-sm hover:brightness-105'
+                      : isQuickRunning
+                      ? 'rounded-xl bg-[#E05A2B] text-white border border-[#E05A2B] shadow-sm'
+                      : 'rounded-xl border border-[#E05A2B]/35 bg-[#E05A2B]/12 text-[#C94D22] dark:text-[#FF8559] hover:bg-[#E05A2B] hover:text-white dark:hover:text-white'
+                  }`}
+                >
+                  <Play className="w-3 h-3 fill-current shrink-0" />
+                  <span>{mins}m</span>
+                </button>
+              );
+            })}
+
+            <div
+              className={`h-5 w-px mx-0.5 shrink-0 ${
+                isKids ? 'bg-[#5B218F]/20' : 'bg-black/12 dark:bg-white/15'
+              }`}
+              aria-hidden="true"
+            />
+
             {PRESET_MINUTES.map((mins) => {
               const isSelected = durationSeconds === mins * 60;
               return (
